@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="390" viewBox="0 0 520 390">
+  <rect width="520" height="390" fill="#d9ced1"/><circle cx="400" cy="70" r="110" fill="#eee7df"/>
+  <g transform="translate(145 35)"><rect width="230" height="320" rx="7" fill="#34495f"/><rect x="13" y="13" width="204" height="294" rx="4" fill="none" stroke="#d4b77c" stroke-width="2"/>
+    <path d="M115 42 137 76l40 10-27 30 3 42-38-18-38 18 3-42-27-30 40-10z" fill="none" stroke="#d4b77c" stroke-width="2"/>
+    <circle cx="115" cy="101" r="34" fill="none" stroke="#d4b77c" opacity=".6"/><text x="115" y="218" text-anchor="middle" fill="#fff7e6" font-family="Georgia,serif" font-size="14" letter-spacing="2">A DESIGNER</text><text x="115" y="251" text-anchor="middle" fill="#fff7e6" font-family="Georgia,serif" font-size="22">Invitation</text><path d="M68 272h94" stroke="#d4b77c"/>
+  </g>
+  <path d="M61 320c25-43 44-57 71-55m-48 61c4-26 15-42 35-50" fill="none" stroke="#9a8d75" stroke-width="2"/>
+</svg>

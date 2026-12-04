@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="420" viewBox="0 0 480 420">
+  <rect width="480" height="420" fill="#e8e2d6"/><g transform="translate(137 28)"><rect width="206" height="364" rx="2" fill="#f4eee3"/><rect x="13" y="13" width="180" height="338" fill="none" stroke="#d4c3a7"/>
+  <path d="M32 68c38-25 73-25 101 0s42 19 43-9m-141 9c-9 24-6 44 12 60m96-67c22 16 28 36 20 61" fill="none" stroke="#748062" stroke-width="2"/><ellipse cx="70" cy="59" rx="15" ry="9" transform="rotate(-25 70 59)" fill="#d7a29b"/><ellipse cx="111" cy="57" rx="12" ry="8" fill="#e6c6b0"/><ellipse cx="160" cy="90" rx="12" ry="8" transform="rotate(30 160 90)" fill="#d7a29b"/>
+  <text x="103" y="205" text-anchor="middle" fill="#7b776c" font-family="Georgia,serif" font-size="11" letter-spacing="2">THE BEGINNING</text><text x="103" y="249" text-anchor="middle" fill="#681c32" font-family="Georgia,serif" font-size="22">Ever After</text><path d="M57 271h92" stroke="#c5a46d"/><text x="103" y="307" text-anchor="middle" fill="#827970" font-family="Georgia,serif" font-size="11">A WEDDING DAY</text>
+  </g>
+</svg>

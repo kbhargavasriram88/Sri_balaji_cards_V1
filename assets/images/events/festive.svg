@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="390" viewBox="0 0 520 390">
+  <rect width="520" height="390" fill="#d8c7ac"/><path d="M0 0h520v72c-120 29-174-16-278 9C150 106 75 77 0 105z" fill="#e9deca"/>
+  <g transform="translate(151 40)"><rect width="218" height="300" fill="#7e563e"/><rect x="11" y="11" width="196" height="278" fill="none" stroke="#e0c17e" stroke-width="2"/>
+    <path d="M109 40 124 68l31 5-23 21 5 31-28-15-28 15 5-31-23-21 31-5z" fill="none" stroke="#e0c17e" stroke-width="2"/>
+    <path d="M51 143h116M65 158h88" stroke="#e0c17e" opacity=".8"/><text x="109" y="206" text-anchor="middle" fill="#fff3db" font-family="Georgia,serif" font-size="20">Celebrate</text><text x="109" y="236" text-anchor="middle" fill="#f1dcad" font-family="Georgia,serif" font-size="13" letter-spacing="2">TOGETHER</text>
+  </g>
+</svg>

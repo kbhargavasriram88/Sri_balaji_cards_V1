@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="390" viewBox="0 0 520 390">
+  <rect width="520" height="390" fill="#e9d8d1"/><path d="M0 300c125-42 248 38 520-30v120H0z" fill="#dec4bd"/>
+  <g transform="translate(151 36)"><rect width="218" height="310" rx="3" fill="#f8f2eb"/><rect x="12" y="12" width="194" height="286" fill="none" stroke="#bd9c75"/>
+    <path d="M35 77c25-40 57-45 77-13 20-32 52-27 77 13m-154 0c-3 30 21 51 77 80 56-29 80-50 77-80" fill="none" stroke="#9b6a73" stroke-width="2"/>
+    <circle cx="112" cy="67" r="15" fill="#d3a9a0"/><circle cx="67" cy="92" r="10" fill="#e4c3b4"/><circle cx="157" cy="93" r="10" fill="#e4c3b4"/>
+    <text x="109" y="209" text-anchor="middle" fill="#681c32" font-family="Georgia,serif" font-size="22">A promise</text><text x="109" y="240" text-anchor="middle" fill="#7d6a64" font-family="Georgia,serif" font-size="12" letter-spacing="2">ENGAGEMENT</text><path d="M63 263h92" stroke="#c5a46d"/>
+  </g>
+</svg>

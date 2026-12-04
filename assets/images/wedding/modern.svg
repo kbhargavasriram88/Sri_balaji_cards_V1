@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="390" viewBox="0 0 520 390">
+  <rect width="520" height="390" fill="#e8e1d3"/><rect x="64" y="44" width="392" height="302" rx="4" fill="#e0d4c2"/>
+  <g transform="translate(157 27) rotate(3 105 165)"><rect width="210" height="330" fill="#fffdf6"/><rect x="13" y="13" width="184" height="304" fill="none" stroke="#a9a078"/>
+    <path d="M32 68c43-34 91-25 142 6M44 90c35-13 67 5 88 31m-91-7c-15 20-16 45-4 66m128-91c12 19 10 40-3 58" fill="none" stroke="#697653" stroke-width="2"/>
+    <circle cx="83" cy="68" r="17" fill="#d9a8a0"/><circle cx="151" cy="89" r="12" fill="#e5c4a4"/><circle cx="56" cy="142" r="13" fill="#edcfc4"/><circle cx="157" cy="150" r="18" fill="#d6b7a4"/>
+    <text x="105" y="228" text-anchor="middle" fill="#5b594b" font-family="Georgia,serif" font-size="13" letter-spacing="2">TOGETHER WITH</text><text x="105" y="260" text-anchor="middle" fill="#681c32" font-family="Georgia,serif" font-size="23">Love &amp; joy</text><path d="M59 278h92" stroke="#c5a46d"/>
+  </g>
+</svg>

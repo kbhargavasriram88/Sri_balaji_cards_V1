@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="420" viewBox="0 0 480 420">
+  <rect width="480" height="420" fill="#ddceb9"/><g transform="translate(137 28)"><rect width="206" height="364" rx="3" fill="#86573a"/><rect x="12" y="12" width="182" height="340" fill="none" stroke="#e5c986" stroke-width="2"/>
+  <path d="M103 42 116 68l29 4-21 21 5 30-26-14-26 14 5-30-21-21 29-4z" fill="none" stroke="#e5c986" stroke-width="2"/><circle cx="103" cy="84" r="42" fill="none" stroke="#e5c986" opacity=".6"/>
+  <text x="103" y="194" text-anchor="middle" fill="#fff2d6" font-family="Georgia,serif" font-size="11" letter-spacing="2">LET'S CELEBRATE</text><path d="M58 209h90" stroke="#e5c986"/><text x="103" y="252" text-anchor="middle" fill="#fff7e8" font-family="Georgia,serif" font-size="21">Together</text><text x="103" y="291" text-anchor="middle" fill="#f0dcae" font-family="Georgia,serif" font-size="11">A SPECIAL GATHERING</text></g>
+</svg>

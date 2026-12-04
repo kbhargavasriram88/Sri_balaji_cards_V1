@@ -1,0 +1,1 @@
+No existing Sri Balaji Cards logo was present in the supplied workspace. The site therefore uses a temporary text-based wordmark and CSS-drawn initials. Replace it with the business-provided logo after receiving approval; preserve its original colours, proportions and identity.

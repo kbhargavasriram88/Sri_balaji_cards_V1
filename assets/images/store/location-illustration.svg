@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="440" viewBox="0 0 700 440">
+  <rect width="700" height="440" fill="#e8e4d8"/>
+  <path d="M0 88h700M0 214h700M0 342h700M106 0v440M310 0v440M510 0v440" stroke="#d1c9b9" stroke-width="23"/>
+  <path d="M0 88h700M0 214h700M0 342h700M106 0v440M310 0v440M510 0v440" stroke="#f8f4eb" stroke-width="15"/>
+  <path d="M0 214h210c36 0 54 18 54 54v172M310 0v141c0 35 20 55 56 55h334M510 440V297c0-34 18-51 52-51h138" fill="none" stroke="#c2a87b" stroke-width="5" stroke-dasharray="9 9"/>
+  <path d="M414 91c0 45-54 101-54 101s-54-56-54-101a54 54 0 1 1 108 0z" fill="#681c32"/><circle cx="360" cy="91" r="17" fill="#fffbf3"/>
+  <rect x="356" y="207" width="179" height="53" rx="3" fill="#fffbf3" stroke="#c5a46d"/><text x="445" y="229" text-anchor="middle" fill="#681c32" font-family="Arial,sans-serif" font-size="13" font-weight="700">GOWLIGUDA</text><text x="445" y="247" text-anchor="middle" fill="#625653" font-family="Arial,sans-serif" font-size="11">HYDERABAD</text>
+  <circle cx="165" cy="153" r="7" fill="#987641"/><circle cx="578" cy="302" r="7" fill="#987641"/><circle cx="195" cy="382" r="7" fill="#987641"/>
+  <text x="35" y="34" fill="#625653" font-family="Arial,sans-serif" font-size="11" letter-spacing="1.5">ILLUSTRATIVE MAP — NOT FOR NAVIGATION</text>
+</svg>

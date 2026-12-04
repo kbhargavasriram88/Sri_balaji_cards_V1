@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="390" viewBox="0 0 520 390">
+  <rect width="520" height="390" fill="#e6d9cf"/><circle cx="92" cy="80" r="42" fill="#f1e5d7"/><circle cx="432" cy="305" r="62" fill="#d9c6bc"/>
+  <g transform="translate(150 34) rotate(-3 110 160)"><rect width="220" height="320" fill="#fdf9f0"/><rect x="14" y="14" width="192" height="292" fill="none" stroke="#b7916b"/>
+    <path d="M37 67c22-28 47-27 63 0 17-28 43-28 67 0m-130 1c-1 35 21 50 65 72 43-22 66-37 65-72" fill="none" stroke="#66805e" stroke-width="2"/>
+    <circle cx="74" cy="72" r="12" fill="#da9c9b"/><circle cx="146" cy="72" r="13" fill="#e3c18f"/><circle cx="111" cy="61" r="12" fill="#c68785"/>
+    <text x="110" y="196" text-anchor="middle" fill="#681c32" font-family="Georgia,serif" font-size="22">Celebrate</text><text x="110" y="228" text-anchor="middle" fill="#78695e" font-family="Georgia,serif" font-size="13">TODAY &amp; ALWAYS</text><path d="M64 252h92" stroke="#c5a46d"/><circle cx="110" cy="280" r="5" fill="#c5a46d"/>
+  </g>
+</svg>

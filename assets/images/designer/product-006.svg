@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="420" viewBox="0 0 480 420">
+  <rect width="480" height="420" fill="#e4cfc3"/><g transform="translate(137 28)"><rect width="206" height="364" rx="3" fill="#f7e9d4"/><path d="M0 0h206v105c-59-22-99-22-206 5z" fill="#681c32"/><path d="M12 14h182M12 24h182" stroke="#c5a46d"/>
+  <path d="M103 81c-20 21-20 41 0 55 20-14 20-34 0-55zm0 55v40m-32-31c11 7 21 9 32 8m32-8c-11 7-21 9-32 8" fill="none" stroke="#c5a46d" stroke-width="2"/>
+  <text x="103" y="229" text-anchor="middle" fill="#681c32" font-family="Georgia,serif" font-size="12" letter-spacing="2">A GRAND OCCASION</text><text x="103" y="270" text-anchor="middle" fill="#4d1023" font-family="Georgia,serif" font-size="22">Celebrate</text><path d="M57 289h92" stroke="#c5a46d"/><text x="103" y="323" text-anchor="middle" fill="#7b6555" font-family="Georgia,serif" font-size="11">WITH EVERYONE YOU LOVE</text></g>
+</svg>

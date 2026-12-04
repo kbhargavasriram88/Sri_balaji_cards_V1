@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="390" viewBox="0 0 520 390">
+  <rect width="520" height="390" fill="#e5d4c3"/><path d="M0 290 150 220l105 40 125-85 140 70v145H0z" fill="#d2b99f"/>
+  <g transform="translate(144 35) rotate(-4 115 150)"><rect width="230" height="310" rx="3" fill="#681c32"/><rect x="12" y="12" width="206" height="286" fill="none" stroke="#c5a46d" stroke-width="2"/><rect x="21" y="21" width="188" height="268" fill="none" stroke="#c5a46d" opacity=".55"/>
+    <path d="M115 53c-28 25-28 52 0 69 28-17 28-44 0-69zm0 69v40m-41-34c13 7 27 10 41 9m41-9c-13 7-27 10-41 9" fill="none" stroke="#e0c58f" stroke-width="2"/>
+    <text x="115" y="209" fill="#f7e8ce" font-family="Georgia,serif" font-size="16" text-anchor="middle" letter-spacing="2">A CELEBRATION</text><path d="M57 224h116" stroke="#c5a46d"/>
+    <text x="115" y="258" fill="#fff8eb" font-family="Georgia,serif" font-size="19" text-anchor="middle">With joy</text></g>
+  <circle cx="95" cy="95" r="39" fill="none" stroke="#c5a46d" opacity=".7"/><circle cx="95" cy="95" r="29" fill="none" stroke="#c5a46d" opacity=".7"/>
+</svg>

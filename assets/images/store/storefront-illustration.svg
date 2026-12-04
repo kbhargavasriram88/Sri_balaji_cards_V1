@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="650" height="740" viewBox="0 0 650 740">
+  <rect width="650" height="740" fill="#e8ddd0"/><circle cx="510" cy="105" r="76" fill="#f1e8dc"/>
+  <path d="M0 617c158-44 281 28 390-12 104-38 169-33 260-9v144H0z" fill="#d7c2a8"/>
+  <g transform="translate(81 125)"><path d="M70 115 256 26l185 89v451H70z" fill="#f5ecdf" stroke="#987641" stroke-width="2"/><path d="m55 120 201-98 201 98v28H55z" fill="#681c32"/><path d="M72 120h368v54H72z" fill="#c5a46d"/>
+    <path d="M102 175h308v32H102z" fill="#f0d7b3"/><path d="M104 207h304v20H104z" fill="#681c32"/>
+    <path d="M128 227h108v236H128z" fill="#dcc5a5" stroke="#987641" stroke-width="2"/><path d="M143 243h78v187h-78z" fill="#e8d9c6"/><path d="M154 256h56v77h-56z" fill="#c3a887"/><path d="M154 360h56v70h-56z" fill="#b79d7c"/>
+    <path d="M268 227h118v236H268z" fill="#681c32" stroke="#987641" stroke-width="2"/><path d="M282 243h90v202h-90z" fill="#f8f0e2"/><text x="327" y="282" text-anchor="middle" fill="#681c32" font-family="Georgia,serif" font-size="15">SRI BALAJI</text><text x="327" y="308" text-anchor="middle" fill="#681c32" font-family="Georgia,serif" font-size="15">CARDS</text><path d="M300 325h54" stroke="#c5a46d"/>
+    <path d="M87 475h360v24H87z" fill="#c5a46d"/><path d="M70 566h371" stroke="#987641" stroke-width="3"/>
+    <path d="M85 114 111 56h73l-6 58zm82 0 16-58h73l-1 58zm89 0 1-58h73l14 58zm88 0-14-58h72l26 58z" fill="#f6eee1" stroke="#c5a46d" stroke-width="2"/>
+    <path d="M111 56h73m9 0h73m1 0h73m0 0h72" stroke="#987641"/>
+  </g>
+  <text x="326" y="682" text-anchor="middle" fill="#76665d" font-family="Georgia,serif" font-size="15" letter-spacing="2">ILLUSTRATIVE STORE ARTWORK</text>
+</svg>
