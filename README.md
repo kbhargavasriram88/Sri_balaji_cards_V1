@@ -19,7 +19,7 @@ Open `index.html` in a current desktop or mobile browser. No installation, local
 .
 ├── .amazonq/rules/project-rules.md
 ├── assets/
-│   ├── ASSET_SOURCES.md
+│   ├── ASSET-SOURCES.md
 │   ├── icons/
 │   ├── images/
 │   │   ├── designer/
@@ -49,7 +49,7 @@ No original logo file was included in the supplied workspace. The current header
 
 ### Sample photographs
 
-The current visuals are original local SVG illustrations, not photographs of actual Sri Balaji Cards products or premises. See `assets/ASSET_SOURCES.md` for asset provenance and the exact `generate_image` HTTP 503 capacity blocker encountered during the UI refresh. Replace the SVG files in `assets/images/` with licensed/business-provided photographs, update the matching `src`, dimensions and meaningful alt text in `index.html` and/or `js/products.js`, and retain a clear sample/illustrative notice until the imagery is verified. Storefront and location artworks (`assets/images/store/`) should remain clearly illustrative until authentic shop photographs are supplied.
+The current visuals are locally rendered textured WebP sample mockups (with original local SVG illustrations kept as fallbacks), not photographs of actual Sri Balaji Cards products or premises. See `assets/ASSET-SOURCES.md` for exact provenance, file sizes, and the upstream `generate_image` HTTP 503 note. Replace the files in `assets/images/` with licensed/business-provided photographs, update the matching `src`, dimensions and meaningful alt text in `index.html` and/or `js/products.js`, and retain a clear sample/illustrative notice until the imagery is verified. Storefront and location artworks (`assets/images/store/`) should remain clearly illustrative until authentic shop photographs are supplied.
 
 ### Products and prices
 
@@ -71,14 +71,20 @@ Optional contact settings are grouped in `js/config.js`; phone, WhatsApp, email 
 - The local business logo was not supplied; current wordmark and favicon are temporary typographic placeholders.
 - The page is intentionally marked `noindex, nofollow` while demonstration content is present.
 
-## UI refresh highlights (`sri-balaji-cards-ui-refresh`)
+## UI refresh highlights (`sri-balaji-cards-ui-refresh` — "Heritage Atelier Showroom")
 
+- Applied the "Heritage Atelier Showroom" editorial design system: lightweight inline-SVG cotton-paper grain overlay, warm ivory (`#FFFBF3`), elevated card surface (`#FFFDF9`), burgundy (`#681C32`, `#4D1023`), champagne gold (`#C5A46D`, `#987641`), charcoal (`#282323`), restrained shadows (`0 10px 28px rgba(40, 35, 35, 0.06)`), and `16–18px` body typography.
+- Upgraded hero into an asymmetric layered split composition with a tilted vellum back-mat, double-gold hairline frame, lower-left sample caption, circular `"Established 1994"` medallion, and comfortable above-the-fold fit at `1280×720` and `1366×768`.
+- Styled the 6-category gallery with subtle desktop stagger (`nth-child(3n+2)`), `4:3` image crops, and restrained arrow hover states.
+- Upgraded sample visuals with 20 locally rendered textured `.webp` mockups (retaining `.svg` fallbacks and illustrative store/location artwork; documented in `assets/ASSET-SOURCES.md`).
 - Removed all obsolete "Business Website" buttons/links (English & Telugu) and Google Sites URLs; aligned structured data, canonical, and Open Graph URLs with `https://sribalajicardsv1.vercel.app/`.
-- Tightened hero spacing and height for `1280×720` and `1366×768` viewports while keeping natural flow for Telugu text.
-- Improved catalogue readability (`18–21px` titles, `14–15px` descriptions, `12–13px` metadata/qualifiers, `44px+` touch targets, `1` column below `480px`).
-- Fixed narrow-viewport Telugu responsiveness (`minmax(0, 1fr)`, `min-width: 0`, `overflow-wrap: break-word`, `overflow-x: clip` on hero instead of clipping text).
+- Improved catalogue readability (`18–22px` titles, `15px` descriptions, `12–13px` metadata/qualifiers, `44px+` touch targets, `repeat(auto-fill, minmax(min(100%, 280px), 1fr))` responsive grid, `1` column below `480px`, live bilingual `#catalog-count`, smooth native `<dialog>` transition).
+- Fixed narrow-viewport Telugu responsiveness (`minmax(0, 1fr)`, `min-width: 0`, `overflow-wrap: break-word`, `overflow-x: clip` on hero, verified across `320–1440px` and `150%` text zoom).
 - Upgraded catalogue search to match both English and Telugu names, descriptions, categories, and product codes regardless of active display language.
 - Added translated `highlightsLabel` `aria-label`, `aria-current="location"` on active navigation links, and dynamic `<meta name="description">` updates on language switch.
+- Added a two-column **Showroom Visit & Sample Inquiry Helper + Interactive Gowliguda Map** section (`#contact`):
+  - Client-side bilingual inquiry helper form (Full Name, Phone, 6-category Occasion selector, optional Sample Card Code prefilled from the product modal's *"Inquire About This Sample"* button, Notes/Quantity) with client-side validation, formatted summary box, and clipboard copy (`navigator.clipboard` + `textarea` fallback for `file://`). No backend or data transmission.
+  - Interactive Google Maps embed centered on Gowliguda, Hyderabad with automatic offline/error fallback to the illustrative location SVG, paired with verified **Get Directions (Google Maps)** and **View on Justdial** buttons.
 
 ## Production launch checklist
 

@@ -11,13 +11,14 @@
   const filters = document.getElementById("product-filters");
   const emptyState = document.getElementById("empty-state");
   const catalogCount = document.getElementById("catalog-count");
+  const toolbarResetButton = document.getElementById("toolbar-reset");
   const clearFiltersButton = document.getElementById("clear-filters");
   const dialog = document.getElementById("product-dialog");
   const dialogContent = document.getElementById("dialog-content");
   const dialogClose = dialog.querySelector(".dialog-close");
   const menuToggle = document.querySelector(".menu-toggle");
   const primaryNav = document.getElementById("primary-nav");
-  const languageButton = document.querySelector("[data-language-switch]");
+  const languageButtons = Array.prototype.slice.call(document.querySelectorAll("[data-language-switch]"));
   const categoryNames = {
     traditional: "catTraditionalProduct",
     modern: "catModernProduct",
@@ -89,11 +90,16 @@
     document.querySelectorAll("[data-i18n-alt]").forEach(function (element) {
       element.setAttribute("alt", text(element.getAttribute("data-i18n-alt")));
     });
+    document.querySelectorAll("[data-i18n-title]").forEach(function (element) {
+      element.setAttribute("title", text(element.getAttribute("data-i18n-title")));
+    });
     document.querySelectorAll("[data-category-link]").forEach(function (element) {
       const key = categoryLinkNames[element.getAttribute("data-category-link")];
       if (key) element.setAttribute("aria-label", text(key));
     });
-    languageButton.setAttribute("aria-label", text(language === "en" ? "switchToTelugu" : "switchToEnglish"));
+    languageButtons.forEach(function (btn) {
+      btn.setAttribute("aria-label", text(language === "en" ? "switchToTelugu" : "switchToEnglish"));
+    });
     menuToggle.setAttribute("aria-label", text(menuToggle.getAttribute("aria-expanded") === "true" ? "menuCloseLabel" : "menuOpenLabel"));
     syncFilterButtons();
     renderProducts();
@@ -130,10 +136,13 @@
     const imageWrap = makeElement("div", "product-image-wrap");
     const image = document.createElement("img");
     image.src = product.image;
-    image.width = 480;
-    image.height = 420;
+    image.width = 600;
+    image.height = 525;
     image.loading = "lazy";
     image.alt = text("illustrativeProductPrefix") + text(product.nameKey);
+    image.addEventListener("error", function () {
+      if (image.src.endsWith(".webp")) image.src = product.image.replace(/\.webp$/, ".svg");
+    }, { once: true });
     imageWrap.appendChild(image);
     imageWrap.appendChild(makeElement("span", "sample-tag", text("sampleTag")));
 
@@ -180,6 +189,9 @@
         catalogCount.textContent = text("showingCountPlural").replace("{count}", String(shown.length));
       }
     }
+    if (toolbarResetButton) {
+      toolbarResetButton.hidden = activeCategory === "all" && !searchTerm;
+    }
     updateRevealObserver(productGrid);
   }
 
@@ -205,9 +217,12 @@
     const imageWrap = makeElement("div", "dialog-image-wrap");
     const image = document.createElement("img");
     image.src = product.image;
-    image.width = 620;
-    image.height = 560;
+    image.width = 600;
+    image.height = 525;
     image.alt = text("illustrativeProductPrefix") + text(product.nameKey);
+    image.addEventListener("error", function () {
+      if (image.src.endsWith(".webp")) image.src = product.image.replace(/\.webp$/, ".svg");
+    }, { once: true });
     imageWrap.appendChild(image);
     imageWrap.appendChild(makeElement("span", "sample-tag", text("sampleTag")));
 
@@ -221,18 +236,27 @@
     const price = makeElement("div", "dialog-price", "₹" + product.price);
     price.appendChild(makeElement("small", "", text("samplePrice") + " · " + text("perCard")));
     const note = makeElement("p", "dialog-custom-note", text("customizationNote"));
-    const visit = makeElement("a", "button button-primary", text("dialogVisitStore"));
-    visit.href = "#contact";
-    visit.addEventListener("click", closeDialog);
-    copy.append(meta, title, description, price, note, visit);
+    const actions = makeElement("div", "dialog-actions");
+    const inquire = makeElement("button", "button button-primary", text("inquireThisSample"));
+    inquire.type = "button";
+    inquire.addEventListener("click", function () {
+      prefillInquiryFromProduct(product);
+    });
+    const directions = makeElement("a", "button button-outline", text("getDirections") + " ↗");
+    directions.href = config.mapsSearch;
+    directions.target = "_blank";
+    directions.rel = "noopener noreferrer";
+    actions.append(inquire, directions);
+    copy.append(meta, title, description, price, note, actions);
     dialogContent.append(imageWrap, copy);
     body.classList.add("modal-open");
     dialog.showModal();
     dialogClose.focus();
   }
 
-  function closeDialog() {
+  function closeDialog(skipFocusRestore) {
     if (!dialog.open) return;
+    if (skipFocusRestore) lastDialogTrigger = null;
     dialog.close();
     restoreDialogState();
   }
@@ -289,17 +313,24 @@
     renderProducts();
   });
 
-  clearFiltersButton.addEventListener("click", function () {
+  function resetCatalogFilters() {
     searchInput.value = "";
     searchTerm = "";
     setCategory("all");
     searchInput.focus();
-  });
+  }
 
-  languageButton.addEventListener("click", function () {
-    language = language === "en" ? "te" : "en";
-    saveLanguage(language);
-    applyLanguage();
+  clearFiltersButton.addEventListener("click", resetCatalogFilters);
+  if (toolbarResetButton) {
+    toolbarResetButton.addEventListener("click", resetCatalogFilters);
+  }
+
+  languageButtons.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      language = language === "en" ? "te" : "en";
+      saveLanguage(language);
+      applyLanguage();
+    });
   });
 
   menuToggle.addEventListener("click", function () {
@@ -402,9 +433,134 @@
     });
   }
 
+  const inquiryForm = document.getElementById("inquiry-form");
+  const inquiryName = document.getElementById("inquiry-name");
+  const inquiryPhone = document.getElementById("inquiry-phone");
+  const inquiryCategory = document.getElementById("inquiry-category");
+  const inquiryCode = document.getElementById("inquiry-code");
+  const inquiryNotes = document.getElementById("inquiry-notes");
+  const inquiryStatus = document.getElementById("inquiry-status");
+  const inquirySummary = document.getElementById("inquiry-summary");
+  const inquirySummaryText = document.getElementById("inquiry-summary-text");
+  const copySummaryButton = document.getElementById("copy-inquiry-summary");
+  const mapIframe = document.getElementById("showroom-map-iframe");
+
+  function setInquiryStatus(message, isError) {
+    if (!inquiryStatus) return;
+    inquiryStatus.textContent = message;
+    inquiryStatus.classList.toggle("is-error", Boolean(isError));
+    inquiryStatus.classList.toggle("is-success", !isError && Boolean(message));
+  }
+
+  function copyTextToClipboard(value) {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      return navigator.clipboard.writeText(value).then(function () { return true; }, function () {
+        return fallbackCopyText(value);
+      });
+    }
+    return Promise.resolve(fallbackCopyText(value));
+  }
+
+  function fallbackCopyText(value) {
+    try {
+      const area = document.createElement("textarea");
+      area.value = value;
+      area.setAttribute("readonly", "");
+      area.style.position = "fixed";
+      area.style.opacity = "0";
+      document.body.appendChild(area);
+      area.select();
+      const ok = document.execCommand("copy");
+      document.body.removeChild(area);
+      return Boolean(ok);
+    } catch (error) {
+      return false;
+    }
+  }
+
+  function prefillInquiryFromProduct(product) {
+    closeDialog(true);
+    if (inquiryCode) inquiryCode.value = product.code;
+    if (inquiryCategory && product.category) inquiryCategory.value = product.category;
+    setInquiryStatus(text("inquiryPrefilledStatus").replace("{code}", product.code), false);
+    const contactSection = document.getElementById("contact");
+    if (contactSection) contactSection.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    if (inquiryName) {
+      window.setTimeout(function () { inquiryName.focus({ preventScroll: true }); }, 150);
+    }
+  }
+
+  function buildInquirySummary() {
+    const selectedOption = inquiryCategory && inquiryCategory.options[inquiryCategory.selectedIndex];
+    const categoryLabel = selectedOption ? selectedOption.textContent.trim() : "";
+    const lines = [
+      config.businessName + " — " + text("inquiryOverline"),
+      text("inquiryNameLabel") + ": " + inquiryName.value.trim(),
+      text("inquiryPhoneLabel") + ": " + inquiryPhone.value.trim(),
+      text("inquiryCategoryLabel") + ": " + categoryLabel
+    ];
+    if (inquiryCode && inquiryCode.value.trim()) {
+      lines.push(text("inquiryCodeLabel") + ": " + inquiryCode.value.trim().toUpperCase());
+    }
+    if (inquiryNotes && inquiryNotes.value.trim()) {
+      lines.push(text("inquiryNotesLabel") + ": " + inquiryNotes.value.trim());
+    }
+    return lines.join("\n");
+  }
+
+  if (inquiryForm) {
+    inquiryForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      const nameVal = inquiryName.value.trim();
+      const phoneVal = inquiryPhone.value.trim();
+      const digitCount = phoneVal.replace(/\D/g, "").length;
+      if (!nameVal) {
+        setInquiryStatus(text("inquiryErrName"), true);
+        inquiryName.focus();
+        return;
+      }
+      if (digitCount < 7) {
+        setInquiryStatus(text("inquiryErrPhone"), true);
+        inquiryPhone.focus();
+        return;
+      }
+      const summary = buildInquirySummary();
+      inquirySummaryText.textContent = summary;
+      inquirySummary.hidden = false;
+      copyTextToClipboard(summary).then(function (copied) {
+        setInquiryStatus(text(copied ? "inquiryCopiedStatus" : "inquiryReadyStatus"), false);
+      });
+    });
+  }
+
+  if (copySummaryButton) {
+    copySummaryButton.addEventListener("click", function () {
+      const value = inquirySummaryText ? inquirySummaryText.textContent : "";
+      if (!value) return;
+      copyTextToClipboard(value).then(function (copied) {
+        setInquiryStatus(text(copied ? "inquiryCopiedStatus" : "inquiryReadyStatus"), false);
+      });
+    });
+  }
+
+  function syncMapVisibility() {
+    if (!mapIframe) return;
+    const offline = typeof navigator !== "undefined" && navigator.onLine === false;
+    mapIframe.hidden = offline;
+  }
+  if (mapIframe) {
+    mapIframe.addEventListener("error", function () { mapIframe.hidden = true; });
+    window.addEventListener("offline", syncMapVisibility);
+    window.addEventListener("online", syncMapVisibility);
+    syncMapVisibility();
+  }
+
   document.getElementById("copyright-year").textContent = String(new Date().getFullYear());
   document.querySelectorAll("[data-maps-link]").forEach(function (link) {
     link.href = config.mapsSearch;
+  });
+  document.querySelectorAll("[data-reference-link]").forEach(function (link) {
+    link.href = config.businessReference;
   });
   applyLanguage();
 })();
