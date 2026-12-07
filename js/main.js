@@ -10,6 +10,7 @@
   const searchInput = document.getElementById("product-search");
   const filters = document.getElementById("product-filters");
   const emptyState = document.getElementById("empty-state");
+  const catalogCount = document.getElementById("catalog-count");
   const clearFiltersButton = document.getElementById("clear-filters");
   const dialog = document.getElementById("product-dialog");
   const dialogContent = document.getElementById("dialog-content");
@@ -55,15 +56,25 @@
     }
   }
 
-  function text(key) {
-    return (translations[language] && translations[language][key]) ||
+  function textFor(lang, key) {
+    return (translations[lang] && translations[lang][key]) ||
       (translations.en && translations.en[key]) || key;
+  }
+
+  function text(key) {
+    return textFor(language, key);
+  }
+
+  function normalizeSearchText(value) {
+    return String(value || "").normalize("NFC").toLowerCase();
   }
 
   function applyLanguage() {
     html.lang = language;
     body.classList.toggle("lang-te", language === "te");
     document.title = text("pageTitle");
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) metaDesc.setAttribute("content", text("metaDescription"));
 
     document.querySelectorAll("[data-i18n]").forEach(function (element) {
       const key = element.getAttribute("data-i18n");
@@ -101,13 +112,17 @@
 
   function matchesSearch(product) {
     if (!searchTerm) return true;
-    const haystack = [
+    const categoryKey = categoryNames[product.category] || "catEventsProduct";
+    const haystack = normalizeSearchText([
       product.code,
-      text(product.nameKey),
-      text(product.descriptionKey),
-      getCategoryName(product)
-    ].join(" ").toLocaleLowerCase(language);
-    return haystack.indexOf(searchTerm.toLocaleLowerCase(language)) !== -1;
+      textFor("en", product.nameKey),
+      textFor("en", product.descriptionKey),
+      textFor("en", categoryKey),
+      textFor("te", product.nameKey),
+      textFor("te", product.descriptionKey),
+      textFor("te", categoryKey)
+    ].join(" "));
+    return haystack.indexOf(normalizeSearchText(searchTerm)) !== -1;
   }
 
   function makeProductCard(product) {
@@ -156,6 +171,15 @@
     productGrid.setAttribute("aria-busy", "false");
     emptyState.hidden = shown.length > 0;
     productGrid.hidden = shown.length === 0;
+    if (catalogCount) {
+      if (shown.length === 0) {
+        catalogCount.textContent = "";
+      } else if (shown.length === 1) {
+        catalogCount.textContent = text("showingCountSingle");
+      } else {
+        catalogCount.textContent = text("showingCountPlural").replace("{count}", String(shown.length));
+      }
+    }
     updateRevealObserver(productGrid);
   }
 
@@ -185,6 +209,7 @@
     image.height = 560;
     image.alt = text("illustrativeProductPrefix") + text(product.nameKey);
     imageWrap.appendChild(image);
+    imageWrap.appendChild(makeElement("span", "sample-tag", text("sampleTag")));
 
     const copy = makeElement("div", "dialog-copy");
     const meta = makeElement("div", "product-meta");
@@ -352,14 +377,23 @@
   }, { passive: true });
 
   const navLinks = Array.prototype.slice.call(document.querySelectorAll(".primary-nav .nav-link"));
+  function setActiveNav(href) {
+    navLinks.forEach(function (link) {
+      const isCurrent = link.getAttribute("href") === href;
+      link.classList.toggle("is-active", isCurrent);
+      if (isCurrent) {
+        link.setAttribute("aria-current", "location");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    });
+  }
+  setActiveNav("#home");
   if ("IntersectionObserver" in window) {
     const sectionObserver = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (!entry.isIntersecting) return;
-        const href = "#" + entry.target.id;
-        navLinks.forEach(function (link) {
-          link.classList.toggle("is-active", link.getAttribute("href") === href);
-        });
+        setActiveNav("#" + entry.target.id);
       });
     }, { rootMargin: "-30% 0px -60% 0px", threshold: 0 });
     navLinks.forEach(function (link) {
@@ -371,9 +405,6 @@
   document.getElementById("copyright-year").textContent = String(new Date().getFullYear());
   document.querySelectorAll("[data-maps-link]").forEach(function (link) {
     link.href = config.mapsSearch;
-  });
-  document.querySelectorAll("[data-business-website]").forEach(function (link) {
-    link.href = config.businessWebsite;
   });
   applyLanguage();
 })();

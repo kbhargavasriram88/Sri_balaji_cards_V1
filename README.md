@@ -19,6 +19,7 @@ Open `index.html` in a current desktop or mobile browser. No installation, local
 .
 ├── .amazonq/rules/project-rules.md
 ├── assets/
+│   ├── ASSET_SOURCES.md
 │   ├── icons/
 │   ├── images/
 │   │   ├── designer/
@@ -48,7 +49,7 @@ No original logo file was included in the supplied workspace. The current header
 
 ### Sample photographs
 
-The current visuals are original local SVG illustrations, not photographs of actual Sri Balaji Cards products or premises. Replace the SVG files in `assets/images/` with licensed/business-provided photographs, update the matching `src`, dimensions and meaningful alt text in `index.html` and/or `js/products.js`, and retain a clear sample/illustrative notice until the imagery is verified.
+The current visuals are original local SVG illustrations, not photographs of actual Sri Balaji Cards products or premises. See `assets/ASSET_SOURCES.md` for asset provenance and the exact `generate_image` HTTP 503 capacity blocker encountered during the UI refresh. Replace the SVG files in `assets/images/` with licensed/business-provided photographs, update the matching `src`, dimensions and meaningful alt text in `index.html` and/or `js/products.js`, and retain a clear sample/illustrative notice until the imagery is verified. Storefront and location artworks (`assets/images/store/`) should remain clearly illustrative until authentic shop photographs are supplied.
 
 ### Products and prices
 
@@ -60,7 +61,7 @@ Static content uses `data-i18n` keys in `index.html`; English (`en`) and Telugu 
 
 ### Business contact details
 
-Optional contact settings are grouped in `js/config.js`; phone, WhatsApp, email and opening-hours values are deliberately empty because none were supplied. Add an action only after the business verifies the detail and provide an appropriate accessible label. The supplied address and business links are already included. The map action is a standard Google Maps search link and does not request location or use a paid API.
+Optional contact settings are grouped in `js/config.js`; phone, WhatsApp, email and opening-hours values are deliberately empty because none were supplied. Add an action only after the business verifies the detail and provide an appropriate accessible label. The supplied address, Google Maps search link, Justdial reference, and primary deployed URL (`https://sribalajicardsv1.vercel.app/`) are configured. Obsolete Google Sites "Business Website" links and buttons have been removed. The map action is a standard Google Maps search link and does not request location or use a paid API.
 
 ## Demonstration content limitations
 
@@ -69,6 +70,15 @@ Optional contact settings are grouped in `js/config.js`; phone, WhatsApp, email 
 - No phone number, WhatsApp, email, opening hours, ratings, customer reviews, guarantees, certifications, awards or social profiles have been invented.
 - The local business logo was not supplied; current wordmark and favicon are temporary typographic placeholders.
 - The page is intentionally marked `noindex, nofollow` while demonstration content is present.
+
+## UI refresh highlights (`sri-balaji-cards-ui-refresh`)
+
+- Removed all obsolete "Business Website" buttons/links (English & Telugu) and Google Sites URLs; aligned structured data, canonical, and Open Graph URLs with `https://sribalajicardsv1.vercel.app/`.
+- Tightened hero spacing and height for `1280×720` and `1366×768` viewports while keeping natural flow for Telugu text.
+- Improved catalogue readability (`18–21px` titles, `14–15px` descriptions, `12–13px` metadata/qualifiers, `44px+` touch targets, `1` column below `480px`).
+- Fixed narrow-viewport Telugu responsiveness (`minmax(0, 1fr)`, `min-width: 0`, `overflow-wrap: break-word`, `overflow-x: clip` on hero instead of clipping text).
+- Upgraded catalogue search to match both English and Telugu names, descriptions, categories, and product codes regardless of active display language.
+- Added translated `highlightsLabel` `aria-label`, `aria-current="location"` on active navigation links, and dynamic `<meta name="description">` updates on language switch.
 
 ## Production launch checklist
 
